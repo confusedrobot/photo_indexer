@@ -1,0 +1,40 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+.env
+.venv
+venv/
+ENV/
+
+# Database
+photos.db
+photos.db-journal
+photos.db-wal
+
+# Converted images cache
+converted/
+
+# Logs
+*.log
+llama.log
+
+# Credentials
+credentials.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build
+dist/
+build/
+*.egg-info/

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Indexer</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+</head>
+<body>
+    <header class="header">
+        <h1>📸 Photo Indexer</h1>
+        <div class="header-actions">
+            <div class="search-wrapper">
+                <input type="text" id="search-input" placeholder="Search photos..." autocomplete="off">
+                <div id="search-results" class="search-dropdown"></div>
+            </div>
+            <button id="dates-btn" class="btn" title="Browse by Date">📅</button>
+            <button id="map-btn" class="btn" title="Map View">🗺️</button>
+            <span id="stats" class="stats"></span>
+        </div>
+    </header>
+
+    <main class="main">
+        <!-- Loading indicator -->
+        <div id="loading-overlay" class="loading-overlay">
+            <div class="spinner"></div>
+            <div class="loading-text">Loading...</div>
+        </div>
+
+        <!-- Date Navigator View -->
+        <section id="dates-view" class="view">
+            <div class="view-header">
+                <button id="dates-back-btn" class="btn">← Back</button>
+                <h2 id="dates-title">Browse by Date</h2>
+            </div>
+            <div id="dates-navigator" class="dates-navigator">
+                <div class="dates-level" id="dates-years">
+                    <h3>Years</h3>
+                    <div id="years-grid" class="dates-grid"></div>
+                </div>
+                <div class="dates-level" id="dates-months" style="display: none;">
+                    <h3>Months in <span id="months-year"></span></h3>
+                    <div id="months-grid" class="dates-grid"></div>
+                </div>
+                <div class="dates-level" id="dates-days" style="display: none;">
+                    <h3>Days in <span id="days-year-month"></span></h3>
+                    <div id="days-grid" class="dates-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Album Grid View -->
+        <section id="albums-view" class="view active">
+            <div class="view-header">
+                <h2>Albums</h2>
+            </div>
+            <div id="albums-grid" class="grid"></div>
+        </section>
+
+        <!-- Album Photos View -->
+        <section id="photos-view" class="view">
+            <div class="view-header">
+                <button id="back-btn" class="btn">← Back</button>
+                <h2 id="album-title"></h2>
+                <span id="album-count"></span>
+            </div>
+            <div id="photos-grid" class="grid"></div>
+            <div id="photos-pagination" class="pagination"></div>
+        </section>
+
+        <!-- Search Results View -->
+        <section id="search-view" class="view">
+            <div class="view-header">
+                <button id="search-back-btn" class="btn">← Back</button>
+                <h2>Search: <span id="search-query"></span></h2>
+                <span id="search-count"></span>
+            </div>
+            <div id="search-grid" class="grid"></div>
+            <div id="search-pagination" class="pagination"></div>
+        </section>
+
+        <!-- Map View -->
+        <section id="map-view" class="view">
+            <div class="view-header">
+                <button id="map-back-btn" class="btn">← Back</button>
+                <h2>Map View</h2>
+                <span id="map-count"></span>
+            </div>
+            <div id="map" class="map-container"></div>
+        </section>
+    </main>
+
+    <!-- Photo Detail Modal -->
+    <div id="photo-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-image">
+                <img id="modal-img" src="" alt="" style="display:none;">
+                <video id="modal-video" controls style="display:none; max-width:100%; max-height:70vh;"></video>
+            </div>
+            <div class="modal-info">
+                <h3 id="modal-title"></h3>
+                <div class="modal-meta" id="modal-meta"></div>
+                <div class="modal-tags" id="modal-tags"></div>
+                <div class="modal-description" id="modal-description"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
